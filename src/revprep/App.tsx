@@ -22,7 +22,7 @@ import {
 
 // --- Components ---
 
-const SectionHeader = ({ title, subtitle, badge }: { title: string; subtitle?: string; badge?: string }) => (
+const SectionHeader = ({ title, subtitle, badge, titleClassName, subtitleClassName }: { title: string; subtitle?: string; badge?: string; titleClassName?: string; subtitleClassName?: string; }) => (
   <div className="mb-12">
     {badge && (
       <span className="inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-sm font-bold mb-4 uppercase tracking-wider">
@@ -131,15 +131,20 @@ const ProjectBrief = () => (
 
 
 const ChallengeSolution = () => (
-  <section className="section-padding bg-slate-900 text-white overflow-hidden">
+  <section className="section-padding bg-white text-slate-900 overflow-hidden">
     <div className="max-w-7xl mx-auto">
       <div className="grid lg:grid-cols-2 gap-20">
+        
+        {/* Challenge */}
         <div className="space-y-12">
           <SectionHeader 
             badge="The Challenge"
             title="Overcoming Academic Friction"
             subtitle="Students often struggle with fragmented resources and a lack of real-time feedback during independent study."
+            titleClassName="text-2xl lg:text-3xl"
+            subtitleClassName="text-sm text-slate-400"
           />
+          
           <div className="space-y-8">
             <div className="flex gap-6">
               <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
@@ -147,40 +152,63 @@ const ChallengeSolution = () => (
               </div>
               <div>
                 <h4 className="text-xl font-bold mb-2">Time Inefficiency</h4>
-                <p className="text-slate-400">Students spend 40% of their study time searching for relevant practice questions rather than actually solving them.</p>
+                <p className="text-slate-400">
+                  Students spend 40% of their study time searching for relevant practice questions rather than actually solving them.
+                </p>
               </div>
             </div>
+
             <div className="flex gap-6">
               <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
                 <BookOpen className="text-blue-400" size={24} />
               </div>
               <div>
                 <h4 className="text-xl font-bold mb-2">Curriculum Mismatch</h4>
-                <p className="text-slate-400">Generic study tools fail to account for the specific nuances of IB and Cambridge assessment criteria.</p>
+                <p className="text-slate-400">
+                  Generic study tools fail to account for the specific nuances of IB and Cambridge assessment criteria.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
+        {/* Solution */}
         <div className="space-y-12">
           <SectionHeader 
             badge="The Solution"
             title="A Unified Learning Ecosystem"
             subtitle="RevisionPrep centralizes the entire revision lifecycle into a single, high-performance interface."
+            titleClassName="text-2xl lg:text-3xl"
+            subtitleClassName="text-sm text-slate-400"
           />
+
           <div className="grid grid-cols-1 gap-6">
-            <div className="p-8 rounded-3xl bg-blue-600">
-              <Lightbulb className="text-white mb-6" size={32} />
-              <h4 className="text-2xl font-bold mb-4">AI-Powered Explanations</h4>
-              <p className="text-blue-100">Dynamic step-by-step breakdowns that adapt to the student's current understanding level, ensuring no one is left behind.</p>
+            
+            {/* White Card */}
+            <div className="p-8 rounded-3xl bg-white border border-slate-200 text-slate-900 shadow-lg">
+              <Lightbulb className="text-blue-600 mb-6" size={32} />
+              <h4 className="text-2xl font-bold mb-4 text-slate-900">
+                AI-Powered Explanations
+              </h4>
+              <p className="text-slate-600">
+                Dynamic step-by-step breakdowns that adapt to the student's current understanding level, ensuring no one is left behind.
+              </p>
             </div>
+
+            {/* Second Card */}
             <div className="p-8 rounded-3xl bg-white/5 border border-white/10">
               <TrendingUp className="text-blue-400 mb-6" size={32} />
-              <h4 className="text-2xl font-bold mb-4">Predictive Analytics</h4>
-              <p className="text-slate-400">Identifying knowledge gaps before they become exam-day hurdles through continuous performance monitoring.</p>
+              <h4 className="text-2xl font-bold mb-4">
+                Predictive Analytics
+              </h4>
+              <p className="text-slate-400">
+                Identifying knowledge gaps before they become exam-day hurdles through continuous performance monitoring.
+              </p>
             </div>
+
           </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -306,10 +334,6 @@ const InterfaceShowcase = () => {
                 <p className="text-xl text-slate-500 leading-relaxed mb-8">
                   {s.desc}
                 </p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-1px bg-slate-200" />
-                  <span className="text-slate-400 font-bold text-sm uppercase">0{i + 1}</span>
-                </div>
               </div>
             </motion.div>
           ))}
